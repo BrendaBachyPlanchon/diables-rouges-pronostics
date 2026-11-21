@@ -211,6 +211,65 @@ if (resultatClassement.error) {
 }
 
 
+// ==========================================
+// RÉCUPÉRER ET CALCULER MES XP
+// ==========================================
+
+const resultatXP = await supabaseClient
+    .rpc("obtenir_mes_xp");
+
+if (resultatXP.error) {
+
+    console.error(
+        "❌ Erreur récupération XP :",
+        resultatXP.error
+    );
+
+} else {
+
+    const totalXP = resultatXP.data || 0;
+
+    // 100 XP par niveau
+    const niveau = Math.floor(totalXP / 100) + 1;
+
+    // Progression vers le niveau suivant
+    const progression = totalXP % 100;
+
+    const profilXP = document.getElementById("profil-xp");
+    const profilNiveau = document.getElementById("profil-niveau");
+    const progressionXP = document.getElementById("progression-xp");
+    const texteProgressionXP = document.getElementById("texte-progression-xp");
+
+    if (profilXP) {
+        profilXP.innerText = totalXP;
+    }
+
+    if (profilNiveau) {
+        profilNiveau.innerText = niveau;
+    }
+
+    if (progressionXP) {
+        progressionXP.style.width = progression + "%";
+    }
+
+    if (texteProgressionXP) {
+        texteProgressionXP.innerText =
+            progression + " / 100 XP avant le niveau suivant";
+    }
+
+    console.log(
+        "⭐ XP du supporter :",
+        totalXP,
+        "| Niveau :",
+        niveau,
+        "| Progression :",
+        progression + "%"
+    );
+
+}
+
+
+
             // ==========================================
             // AFFICHAGE DU PROFIL
             // ==========================================
