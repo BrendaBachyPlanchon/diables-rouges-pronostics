@@ -237,6 +237,23 @@ if (resultatXP.error) {
 
     const profilXP = document.getElementById("profil-xp");
     const profilNiveau = document.getElementById("profil-niveau");
+    const profilTitre = document.getElementById("profil-titre");
+
+let titreSupporter = "🐣 Rookie";
+
+if (niveau >= 5) {
+    titreSupporter = "🏆 Légende";
+} else if (niveau === 4) {
+    titreSupporter = "🔥 Passionné";
+} else if (niveau === 3) {
+    titreSupporter = "🎯 Expert";
+} else if (niveau === 2) {
+    titreSupporter = "🇧🇪 Supporter confirmé";
+}
+
+if (profilTitre) {
+    profilTitre.innerText = titreSupporter;
+}
     const progressionXP = document.getElementById("progression-xp");
     const texteProgressionXP = document.getElementById("texte-progression-xp");
 
