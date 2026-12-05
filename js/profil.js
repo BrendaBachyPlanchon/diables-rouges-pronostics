@@ -257,6 +257,26 @@ if (profilTitre) {
     const progressionXP = document.getElementById("progression-xp");
     const texteProgressionXP = document.getElementById("texte-progression-xp");
 
+    const prochainTitreXP = document.getElementById("prochain-titre-xp");
+
+let objectifXP = "";
+
+if (niveau === 1) {
+    objectifXP = "🇧🇪 Prochain objectif : Supporter confirmé – 100 XP";
+} else if (niveau === 2) {
+    objectifXP = "🎯 Prochain objectif : Expert – 200 XP";
+} else if (niveau === 3) {
+    objectifXP = "🔥 Prochain objectif : Passionné – 300 XP";
+} else if (niveau === 4) {
+    objectifXP = "🏆 Prochain objectif : Légende – 400 XP";
+} else {
+    objectifXP = "👑 Tu as atteint le niveau Légende !";
+}
+
+if (prochainTitreXP) {
+    prochainTitreXP.innerText = objectifXP;
+}
+
     if (profilXP) {
         profilXP.innerText = totalXP;
     }
