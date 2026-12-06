@@ -229,6 +229,69 @@ if (resultatXP.error) {
 
     const totalXP = resultatXP.data || 0;
 
+        // ==========================================
+    // 🏅 AFFICHER LES BADGES DU SUPPORTER
+    // ==========================================
+
+    const listeBadges = document.getElementById("liste-badges");
+
+    if (listeBadges) {
+
+        const badges = [
+            {
+                nom: "🐣 Premier pas",
+                description: "Réaliser son premier pronostic",
+                obtenu: mesPronostics.length >= 1
+            },
+            {
+                nom: "🎯 Fin tireur",
+                description: "Réaliser 10 pronostics",
+                obtenu: mesPronostics.length >= 10
+            },
+            {
+                nom: "🔥 Régulier",
+                description: "Réaliser 25 pronostics",
+                obtenu: mesPronostics.length >= 25
+            },
+            {
+                nom: "🏆 Centenaire",
+                description: "Réaliser 100 pronostics",
+                obtenu: mesPronostics.length >= 100
+            },
+            {
+                nom: "⭐ Accumulateur",
+                description: "Atteindre 500 XP",
+                obtenu: totalXP >= 500
+            }
+        ];
+
+        listeBadges.innerHTML = badges.map(function(badge) {
+
+            const style = badge.obtenu
+                ? "background:#fff3cd; border:2px solid #e0ad25; color:#222;"
+                : "background:#eeeeee; border:2px solid #cccccc; color:#888; opacity:0.65;";
+
+            return `
+                <div style="
+                    ${style}
+                    padding:12px;
+                    margin:10px 0;
+                    border-radius:10px;
+                ">
+                    <strong>${badge.nom}</strong>
+                    <p style="margin:5px 0;">
+                        ${badge.description}
+                    </p>
+                    <small>
+                        ${badge.obtenu ? "✅ Badge obtenu !" : "🔒 Pas encore débloqué"}
+                    </small>
+                </div>
+            `;
+
+        }).join("");
+
+    }
+
     // 100 XP par niveau
     const niveau = Math.floor(totalXP / 100) + 1;
 
