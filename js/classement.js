@@ -266,6 +266,7 @@ function chargerClassementSupabase() {
         });
 }
 
+
 // ==========================================
 // CHARGER LE CLASSEMENT DEPUIS SUPABASE
 // ==========================================
@@ -273,12 +274,25 @@ function chargerClassementSupabase() {
 function chargerClassement() {
 
     let competition =
-    window.competitionPage || "Ligue des Nations";
+        window.competitionPage || "Ligue des Nations";
+
+    let choixClassement =
+        document.getElementById("choix-classement");
+
+    let typeClassement =
+        choixClassement
+            ? choixClassement.value
+            : "general";
+
+    let nomFonction =
+        typeClassement === "mensuel"
+            ? "classement_mensuel"
+            : "classement_public";
 
     supabaseClient
-        .rpc("classement_public", {
-    p_competition: competition
-})
+        .rpc(nomFonction, {
+            p_competition: competition
+        })
 
         .then(function(resultat) {
 
@@ -295,16 +309,13 @@ function chargerClassement() {
             let classement =
                 resultat.data || [];
 
-
             console.log(
-                "✅ Classement public chargé depuis Supabase :",
+                "✅ Classement chargé :",
+                nomFonction,
                 classement.length
             );
 
-
-            afficherClassement(
-                classement
-            );
+            afficherClassement(classement);
 
         })
 
@@ -318,6 +329,7 @@ function chargerClassement() {
         });
 
 }
+
 
 // ==========================================
 // DÉMARRAGE
