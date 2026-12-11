@@ -279,9 +279,9 @@ if (resultatXP.error) {
                     border-radius:10px;
                 ">
                     <strong>${badge.nom}</strong>
-                    <p style="margin:5px 0;">
-                        ${badge.description}
-                    </p>
+                   <p style="margin:5px 0; color:${badge.obtenu ? "#222" : "#666"} !important;">
+                   ${badge.description}
+                   </p>
                     <small>
                         ${badge.obtenu ? "✅ Badge obtenu !" : "🔒 Pas encore débloqué"}
                     </small>
