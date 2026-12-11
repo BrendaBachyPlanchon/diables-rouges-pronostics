@@ -331,13 +331,32 @@ function chargerClassement() {
 }
 
 
+
 // ==========================================
 // DÉMARRAGE
 // ==========================================
 
+let choixClassement =
+    document.getElementById("choix-classement");
+
 let choixCompetition =
     document.getElementById("choix-competition");
 
+
+// Changement général / mensuel
+if (choixClassement) {
+
+    choixClassement.addEventListener(
+        "change",
+        function() {
+            chargerClassement();
+        }
+    );
+
+}
+
+
+// Changement de compétition
 if (choixCompetition) {
 
     choixCompetition.addEventListener(
@@ -354,9 +373,13 @@ if (choixCompetition) {
 
 }
 
+
+// Valeur initiale
 window.competitionPage =
     choixCompetition
         ? choixCompetition.value
         : "Ligue des Nations";
 
+
+// Chargement initial
 chargerClassement();
